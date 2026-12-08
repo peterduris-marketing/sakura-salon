@@ -668,7 +668,7 @@ legend{padding:0;font-weight:500;font-size:1.0625rem;margin-bottom:10px}
         <p><strong>Prevádzkovateľ:</strong> Sakura cosmetics, s.r.o., Kremnická 4, 960 01 Zvolen, IČO 52&nbsp;021&nbsp;394, zapísaná v Obchodnom registri Okresného súdu Banská Bystrica, oddiel Sro, vložka 35423/S. Kontakt: <a href="mailto:info@sakuracosmetics.sk">info@sakuracosmetics.sk</a>, 0915&nbsp;814&nbsp;068.</p>
         <p><strong>Formulár „Mám záujem“.</strong> Spracúvame meno, telefónne číslo, e-mail (nepovinný), o čo máte záujem a kedy Vám môžeme zavolať. Údaje použijeme len na to, aby sme Vás kontaktovali a dohodli termín, na základe Vašej žiadosti (čl. 6 ods. 1 písm. b nariadenia GDPR). Uchovávame ich, kým Váš záujem nevybavíme, najdlhšie 12 mesiacov.</p>
         <p><strong>Kto ďalší údaje vidí:</strong> sprostredkovateľ, ktorý pre nás spravuje stránku a reklamu (Peter Ďuriš, s.r.o.), a poskytovatelia, cez ktorých formulár funguje (Google). Ak vyplníte formulár priamo v reklame na Facebooku alebo Instagrame, údaje spracúva aj Meta Platforms.</p>
-        <p><strong>Meranie návštevnosti a reklamy.</strong> Len s Vaším súhlasom používame Google Analytics a Meta pixel, aby sme vedeli, ktorá reklama funguje. Súhlas môžete kedykoľvek zmeniť <a href="#" data-suhlas-znova>tu</a>.</p>
+        <p><strong>Meranie návštevnosti a reklamy.</strong> Len s Vaším súhlasom používame Google Analytics a Meta pixel, aby sme vedeli, ktorá reklama funguje. Súhlas môžete kedykoľvek zmeniť <a href="#" data-suhlas-znova>tu</a>. Keď nám pošlete formulár, oznámime spoločnosti Meta, že dopyt prišiel, aby sme vedeli, ktorá reklama ho priniesla. Meno, telefón a e-mail jej pri tom posielame len ako zašifrovaný odtlačok, podľa ktorého Meta spozná iba svojho používateľa.</p>
         <p><strong>Vaše práva:</strong> prístup k údajom, oprava, vymazanie, obmedzenie spracúvania, prenosnosť, námietka a odvolanie súhlasu. Stačí napísať na info@sakuracosmetics.sk. Sťažnosť môžete podať Úradu na ochranu osobných údajov SR.</p>
       </div>
     </details>
@@ -707,6 +707,8 @@ legend{padding:0;font-weight:500;font-size:1.0625rem;margin-bottom:10px}
 <script>
 // Meranie len so súhlasom, načíta sa až po „Súhlasím“. Pixel 426808031752134 patrí reklamnému účtu salónu
 // (na ňom sa učí kampaň), 165776395593432 je pixel e-shopu. GA4 G-TV95L9CTXF.
+// Od 8. 12. 2026 posiela Lead pixelu 426808031752134 server (skripty/meta_capi_web_dopyty.py), nie stránka,
+// inak by ho Meta pri súhlase rátala dvakrát. Zo stránky ide Lead len pixelu e-shopu.
 (function(){
   var PIXELY = ['426808031752134', '165776395593432'], GA4 = 'G-TV95L9CTXF', KLUC = 'sakura_suhlas';
   window.zmeraj = function(){};
@@ -717,7 +719,7 @@ legend{padding:0;font-weight:500;font-size:1.0625rem;margin-bottom:10px}
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
     gtag('js', new Date()); gtag('config', GA4);
     window.zmeraj = function(udalost, info){
-      if(udalost === 'odoslany_zaujem'){ fbq('track', 'Lead', info || {}); gtag('event', 'generate_lead', info || {}); }
+      if(udalost === 'odoslany_zaujem'){ fbq('trackSingle', '165776395593432', 'Lead', info || {}); gtag('event', 'generate_lead', info || {}); }
       else if(udalost === 'klik_telefon'){ fbq('track', 'Contact', {sposob:'telefon'}); gtag('event', 'klik_telefon'); }
       else if(udalost === 'klik_sms'){ fbq('track', 'Contact', {sposob:'sms'}); gtag('event', 'klik_sms'); }
     };
